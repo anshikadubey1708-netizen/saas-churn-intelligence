@@ -1,0 +1,22 @@
+{
+  "generator": "src/generate_data.py",
+  "seed": 42,
+  "n_customers": 600,
+  "observation_date": "2025-12-31",
+  "environment": {
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "file_hashes": {
+    "churn_events.csv": "15a799c36e7a4e40f11a9171999641213ce77c64231636c7ca1c292d229c4199",
+    "customers.json": "3a06602e123482a6e97f77072ec9c448c06ce30f58f6a48137cd107c1428a1fc",
+    "invoices.csv": "4e7d7b55904e9b593ae3ced871b87b6e29500d9d0bff9dd6a245405d0dfc1681",
+    "subscriptions.json": "aa852249d49723222a8336d296e383f443092aece0303f483bcc48c46c0a93a5",
+    "support_tickets.csv": "467e1a9e092f37572e7a4b079b91b67cc2b5f51bb5535a1adfbaadcfd6fbf5c1",
+    "usage_monthly.csv": "3da7fdb11dcfce264bfeca610cbc9b90071fb8c5afcbd8f811c35ec322b13538"
+  },
+  "class_balance": {
+    "0": 462,
+    "1": 138
+  }
+}

@@ -1,0 +1,35 @@
+feature,filter_vote,rfe_vote,embedded_vote,votes
+cat__plan_Standard,True,True,True,3
+num__avg_logins_3m,True,True,True,3
+num__log_total_spend,True,True,True,3
+num__signup_month,True,True,True,3
+num__total_invoice_amount,True,True,True,3
+num__total_tickets,True,True,True,3
+num__avg_feature_uses_3m,True,False,True,2
+num__avg_resolution_hours,True,False,True,2
+num__avg_session_minutes_3m,True,False,True,2
+num__engagement_ratio,True,False,True,2
+num__feature_uses_roll3,True,False,True,2
+num__late_payment_count,True,False,True,2
+num__logins_lag1,True,False,True,2
+num__monthly_charge,True,False,True,2
+num__signup_quarter,True,False,True,2
+num__signup_weekday,True,False,True,2
+num__signup_year,True,False,True,2
+num__tenure_days,True,False,True,2
+num__ticket_count_observed,True,False,True,2
+text__the,False,True,True,2
+cat__city_Delhi,False,True,False,1
+cat__city_Hyderabad,False,True,False,1
+cat__contract_type_Monthly,False,True,False,1
+cat__email_domain_examplemail.test,False,True,False,1
+cat__email_domain_samplecorp.test,False,True,False,1
+cat__plan_Premium,False,True,False,1
+num__is_weekend_signup,True,False,False,1
+text__for custom,False,True,False,1
+text__page shows,False,True,False,1
+text__redirect,False,True,False,1
+text__redirect issue,False,True,False,1
+text__request,False,True,False,1
+text__request for,False,True,False,1
+text__reset,False,True,False,1
