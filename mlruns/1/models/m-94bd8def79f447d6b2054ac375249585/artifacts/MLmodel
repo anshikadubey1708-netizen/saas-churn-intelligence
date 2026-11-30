@@ -1,0 +1,23 @@
+artifact_path: file:C:/Users/deepu/OneDrive/Documents/Default Project/saas-churn-intelligence/mlruns/1/models/m-94bd8def79f447d6b2054ac375249585/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.14.6
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.9.1
+    skops_trusted_types: null
+mlflow_version: 3.18.0
+model_id: m-94bd8def79f447d6b2054ac375249585
+model_size_bytes: 584668
+model_uuid: m-94bd8def79f447d6b2054ac375249585
+prompts: null
+run_id: 633ef61816384d94b498ba29cedca103
+utc_time_created: '2026-11-30 06:03:51.204043'
