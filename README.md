@@ -1,0 +1,108 @@
+# SaaS Churn Intelligence
+
+A complete, reproducible, **fully synthetic** data-engineering and visualization capstone. It takes deliberately messy generated SaaS data through acquisition, cleaning, validation, EDA, dashboards, feature engineering, feature selection, model training, MLflow tracking, serialization and a scalability demo.
+
+> **No real data is used.** All records are created locally by `src/generate_data.py` with `seed=42` and served through a local mock REST API. Email domains use the reserved `.test` suffix.
+
+## Problem
+
+A fictional subscription company wants to predict customers likely to churn in the next 30 days and explain the drivers using dashboards. The target `churned_next_30_days` is imbalanced (roughly 15–20%).
+
+## Quick start (Windows PowerShell)
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\activate
+pip install -r requirements.txt
+
+python run_all.py
+pytest -q
+
+mlflow ui --backend-store-uri sqlite:///mlflow.db
+jupyter notebook
+```
+
+`python run_all.py` performs the entire workflow in nine stages: generate, acquire via local REST API, clean/validate, EDA, dashboard, feature engineer, select features, train/track/serialize, scaling demo and Word report generation.
+
+To run the API manually instead of using the in-process server:
+
+```powershell
+python src/mock_api.py
+# GET http://127.0.0.1:5007/health
+# GET http://127.0.0.1:5007/customers?limit=5&city=pune
+```
+
+## Repository structure
+
+```text
+data/raw/                 generated JSON/CSV sample data
+data/processed/           clean_master.csv, model_ready.csv, selected_features.csv, manifest
+data/database/            saas_demo.sqlite
+src/                      reusable Python modules
+notebooks/                five guided notebooks
+tests/                    pytest checks
+outputs/figures/          static charts and dashboard screenshot
+outputs/dashboards/       interactive Plotly HTML
+outputs/models/           serialized best pipeline (joblib)
+outputs/reports/          validation, EDA, split, SMOTE, model and test evidence
+mlruns/, mlflow.db        MLflow experiment tracking
+docs/Capstone_Report.docx ZOSIMA-ready report
+docs/powerbi_tableau_spec.md
+```
+
+## Main scripts
+
+| Script | Purpose |
+|---|---|
+| `src/generate_data.py` | Deterministic synthetic generator with injected data-quality defects |
+| `src/mock_api.py` | Local REST API serving only generated data |
+| `src/ingest.py` | REST fetch, `pd.json_normalize`, CSV and SQLite loading |
+| `src/data_toolkit.py` | Inspect, clean, transform, summarize |
+| `src/validation.py` | Schema rules, IQR/Z-score outliers, leakage checklist |
+| `src/eda.py` | Descriptive statistics, groupby/crosstab/correlation, static charts |
+| `src/visualization.py` | Plotly dashboard, story, ethics, BI spec |
+| `src/feature_engineer.py` | Encoding, scaling, date/lag/rolling/text features, SMOTE pipeline |
+| `src/feature_selection.py` | Filter, RFE, tree importance, PCA, t-SNE, optional UMAP |
+| `src/train.py` | Three models, metrics, MLflow runs, joblib serialization |
+| `src/scale_demo.py` | Dask demo and PySpark production note |
+| `docs/build_report.py` | Builds the Word report from exported artifacts |
+
+## Observable outputs
+
+- `data/processed/clean_master.csv` — analysis-ready one-row-per-customer table
+- `data/processed/model_ready.csv` — leakage-safe engineered feature table
+- `outputs/dashboards/churn_intelligence_dashboard.html` — interactive dashboard
+- `outputs/reports/model_comparison.csv` — accuracy, precision, recall, F1, ROC-AUC
+- `outputs/models/best_churn_pipeline.joblib` — serialized preprocessing + model
+- `docs/Capstone_Report.docx` — complete ZOSIMA submission document
+
+## Tests
+
+```powershell
+pytest -q | Tee-Object outputs\reports\test_results.txt
+```
+
+Tests verify schema validation, no target/post-outcome leakage, lag-feature construction, pipeline prediction, model reload equality and required artifacts.
+
+## GitHub submission
+
+This repository is prepared locally with logical commits. Create an empty GitHub repository and run:
+
+```powershell
+git init
+git add .
+git commit -m "Capstone: synthetic SaaS churn intelligence workflow"
+git branch -M main
+git remote add origin https://github.com/<your-username>/<your-repository>.git
+git push -u origin main
+```
+
+Replace `<your-username>/<your-repository>` and paste the resulting public link into your ZOSIMA submission. No GitHub URL is claimed here because none was provided.
+
+## Notes on optional dependencies
+
+The workflow runs without `ydata-profiling`, `umap-learn`, `pyspark` and `kaleido`. Fallbacks are exported:
+
+- `ydata-profiling` → lightweight pandas HTML profile
+- `umap-learn` → t-SNE evidence only, with a status note
+- `pyspark` → documented cluster-scale production path, no execution
