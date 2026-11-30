@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import html
-import shutil
 from pathlib import Path
 
 from docx import Document
@@ -73,9 +72,7 @@ def table_html(table: Table) -> str:
 
 
 def build() -> Path:
-    if ASSETS.exists():
-        shutil.rmtree(ASSETS)
-    ASSETS.mkdir(parents=True)
+    ASSETS.mkdir(parents=True, exist_ok=True)
 
     doc = Document(SOURCE)
     image_counter = [1]

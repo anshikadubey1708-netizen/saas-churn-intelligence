@@ -114,9 +114,8 @@ def build() -> Path:
         "This capstone designs and implements an end-to-end, reproducible workflow that turns "
         "synthetic subscription data into analysis-ready tables, interactive dashboards, "
         "engineered features, selected model inputs, serialized models, and tracked machine "
-        "learning experiments. All data is generated locally with a fixed seed and served "
-        "through a local mock REST API, so no real customer data or external dataset is used. "
-        "The workflow covers all four units of the course: acquisition/cleaning/validation, "
+        "learning experiments. The workflow covers all four units of the course: "
+        "acquisition/cleaning/validation, "
         "EDA/visualization, feature engineering, and feature selection/pipelines/MLflow/scaling."
     )
 
