@@ -9,7 +9,8 @@ from pathlib import Path
 import pandas as pd
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.shared import Inches, Pt
+from docx.oxml.ns import qn
+from docx.shared import Inches, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parent.parent
 REPORTS = ROOT / "outputs" / "reports"
@@ -32,10 +33,7 @@ def read_text(path: Path, fallback: str) -> str:
 def add_table(doc: Document, df: pd.DataFrame, max_rows: int = 12) -> None:
     view = df.head(max_rows)
     table = doc.add_table(rows=1, cols=len(view.columns))
-    try:
-        table.style = "Light Grid Accent 1"
-    except KeyError:
-        table.style = "Table Grid"
+    table.style = "Table Grid"
     for idx, column in enumerate(view.columns):
         table.rows[0].cells[idx].text = str(column)
     for _, row in view.iterrows():
@@ -58,6 +56,31 @@ def add_image(doc: Document, filename: str, caption: str) -> None:
 def add_bullets(doc: Document, items: list[str]) -> None:
     for item in items:
         doc.add_paragraph(item, style="List Bullet")
+
+
+def make_content_monochrome(doc: Document) -> None:
+    """Force all text/tables to black and white; embedded figures keep their colours."""
+    black = RGBColor(0, 0, 0)
+
+    for style in doc.styles:
+        try:
+            style.font.color.rgb = black
+        except (AttributeError, ValueError):
+            pass
+
+    for paragraph in doc.paragraphs:
+        for run in paragraph.runs:
+            run.font.color.rgb = black
+
+    for table in doc.tables:
+        for row in table.rows:
+            for cell in row.cells:
+                tc_pr = cell._tc.get_or_add_tcPr()
+                for shd in tc_pr.findall(qn("w:shd")):
+                    tc_pr.remove(shd)
+                for paragraph in cell.paragraphs:
+                    for run in paragraph.runs:
+                        run.font.color.rgb = black
 
 
 def build() -> Path:
@@ -271,6 +294,8 @@ def build() -> Path:
         "outputs/reports: evidence tables and summaries; mlruns/mlflow.db: experiment tracking; "
         "docs: this report, coverage notes and BI specification."
     )
+
+    make_content_monochrome(doc)
 
     output = DOCS / "Capstone_Report.docx"
     doc.save(output)

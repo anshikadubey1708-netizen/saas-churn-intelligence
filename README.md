@@ -52,7 +52,8 @@ outputs/dashboards/       interactive Plotly HTML
 outputs/models/           serialized best pipeline (joblib)
 outputs/reports/          validation, EDA, split, SMOTE, model and test evidence
 mlruns/, mlflow.db        MLflow experiment tracking
-docs/Capstone_Report.docx ZOSIMA-ready report
+docs/Capstone_Report.docx ZOSIMA-ready Word report
+docs/Capstone_Report.pdf  basic black-and-white submission PDF (coloured figures only)
 docs/powerbi_tableau_spec.md
 ```
 
@@ -71,7 +72,8 @@ docs/powerbi_tableau_spec.md
 | `src/feature_selection.py` | Filter, RFE, tree importance, PCA, t-SNE, optional UMAP |
 | `src/train.py` | Three models, metrics, MLflow runs, joblib serialization |
 | `src/scale_demo.py` | Dask demo and PySpark production note |
-| `docs/build_report.py` | Builds the Word report from exported artifacts |
+| `docs/build_report.py` | Builds the monochrome-content Word report from exported artifacts |
+| `docs/build_pdf_report.py` | Converts the Word report to print-ready HTML for PDF export |
 
 ## Observable outputs
 
@@ -81,6 +83,7 @@ docs/powerbi_tableau_spec.md
 - `outputs/reports/model_comparison.csv` — accuracy, precision, recall, F1, ROC-AUC
 - `outputs/models/best_churn_pipeline.joblib` — serialized preprocessing + model
 - `docs/Capstone_Report.docx` — complete ZOSIMA submission document
+- `docs/Capstone_Report.pdf` — basic submission PDF; all text/tables are black and white, only embedded graphs retain colour
 
 ## Tests
 
@@ -95,7 +98,19 @@ Tests verify schema validation, no target/post-outcome leakage, lag-feature cons
 - **Repository URL:** https://github.com/anshikadubey1708-netizen/saas-churn-intelligence
 - **Clone URL:** https://github.com/anshikadubey1708-netizen/saas-churn-intelligence.git
 
-Paste the repository URL above into the ZOSIMA submission along with `docs/Capstone_Report.docx`. The repository was created on the GitHub profile listed in the student details and contains the full commit history.
+Paste the repository URL above into the ZOSIMA submission along with `docs/Capstone_Report.docx` and `docs/Capstone_Report.pdf`. The PDF uses a basic black-and-white content format; only the embedded graphs/images are coloured. The repository was created on the GitHub profile listed in the student details and contains the full commit history.
+
+## Rebuilding the PDF
+
+```powershell
+python docs\build_report.py
+python docs\build_pdf_report.py
+# Print docs\Capstone_Report.html to PDF using Microsoft Edge headless.
+# The committed docs\Capstone_Report.pdf was produced with:
+# msedge --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="...\docs\Capstone_Report.pdf" "file:///.../docs/Capstone_Report.html"
+```
+
+The Word and HTML sources enforce black text, white backgrounds and plain table borders; only the embedded chart images keep their original colours.
 
 ## Notes on optional dependencies
 
