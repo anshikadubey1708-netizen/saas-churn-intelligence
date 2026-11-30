@@ -1,0 +1,13 @@
+Model training summary
+MLflow tracking URI: sqlite:///C:\Users\deepu\OneDrive\Documents\Default Project\saas-churn-intelligence\mlflow.db
+MLflow DB exists: True
+split  rows  positives
+train   477        121
+ test   123         17
+
+                 model  accuracy  precision  recall     f1  roc_auc  decision_threshold
+   logistic_regression    0.8699     0.6667  0.1176 0.2000   0.6559                0.50
+         random_forest    0.8130     0.2000  0.1176 0.1481   0.7142                0.45
+hist_gradient_boosting    0.8455     0.0000  0.0000 0.0000   0.6693                0.45
+
+Best by F1: logistic_regression

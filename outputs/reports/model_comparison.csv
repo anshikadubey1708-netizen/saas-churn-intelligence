@@ -1,0 +1,4 @@
+model,accuracy,precision,recall,f1,roc_auc,decision_threshold
+logistic_regression,0.8699,0.6667,0.1176,0.2,0.6559,0.5
+random_forest,0.813,0.2,0.1176,0.1481,0.7142,0.45
+hist_gradient_boosting,0.8455,0.0,0.0,0.0,0.6693,0.45

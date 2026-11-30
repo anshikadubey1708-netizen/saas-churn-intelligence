@@ -1,0 +1,9 @@
+Data acquisition report
+Source: local mock REST API at http://127.0.0.1:5007
+customers: 612 rows x 12 columns
+subscriptions: 600 rows x 10 columns
+invoices: 7647 rows x 7 columns
+usage_monthly: 7647 rows x 6 columns
+support_tickets: 5211 rows x 6 columns
+churn_events: 25 rows x 4 columns
+SQLite tables loaded: 6

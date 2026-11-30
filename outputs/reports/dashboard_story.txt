@@ -1,0 +1,15 @@
+Dashboard story
+================
+KPIs: {'customers': 600, 'churn_rate_pct': np.float64(23.0), 'avg_monthly_charge': 45.51, 'latest_monthly_churn_pct': 23.0, 'at_risk_customers': 138}
+
+1. The most important chart is top-left: churn by plan. The Basic plan has the
+   highest churn rate, so pricing/package design is the first business lever.
+2. The time-series chart shows churn has remained in a narrow band; there is no
+   single unusual month driving the result.
+3. The scatter plot shows that customers paying more while logging in less are
+   more likely to churn. This suggests an onboarding/value-realisation problem.
+4. The histogram shows higher support-ticket load among churners, giving the
+   support team an operational early-warning signal.
+
+All titles state findings rather than chart types. The layout follows the
+five-second rule: headline KPI first, corroborating evidence second.

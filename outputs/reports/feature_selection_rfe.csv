@@ -1,0 +1,94 @@
+feature,rfe_ranking
+num__avg_logins_3m,1
+num__total_tickets,1
+num__total_invoice_amount,1
+num__log_total_spend,1
+num__signup_month,1
+cat__email_domain_examplemail.test,1
+cat__city_Delhi,1
+cat__city_Hyderabad,1
+cat__plan_Premium,1
+cat__plan_Standard,1
+cat__contract_type_Monthly,1
+cat__email_domain_samplecorp.test,1
+text__for custom,1
+text__request,1
+text__redirect,1
+text__page shows,1
+text__the,1
+text__redirect issue,1
+text__request for,1
+text__reset,1
+num__late_payment_count,2
+num__signup_quarter,2
+cat__city_Kolkata,2
+cat__contract_type_Two-Year,3
+text__old card,3
+num__tenure_days,3
+text__old,3
+text__page,3
+text__feature request,4
+text__filter,4
+cat__segment_SMB,4
+num__signup_year,4
+text__for,4
+text__password,5
+text__login,5
+text__password reset,5
+text__login redirect,5
+cat__segment_Mid-Market,5
+text__shows,6
+text__requested copy,6
+num__feature_uses_roll3,6
+text__card,6
+num__logins_lag1,6
+text__after,7
+text__after password,7
+num__engagement_ratio,7
+text__issue,7
+text__issue after,7
+text__date filter,8
+text__custom,8
+text__custom date,8
+text__date,8
+text__feature,8
+text__shows an,9
+text__an,9
+text__an old,9
+text__billing page,9
+text__billing,9
+num__monthly_charge,10
+num__avg_feature_uses_3m,10
+num__is_weekend_signup,10
+cat__city_Chennai,10
+text__requested,10
+text__latest invoice,11
+text__invoice,11
+text__of,11
+text__of the,11
+text__latest,11
+text__copy of,12
+text__copy,12
+num__avg_session_minutes_3m,12
+text__the latest,12
+cat__city_Mumbai,12
+text__mobile session,13
+num__ticket_count_observed,13
+text__mobile,13
+text__team member,13
+text__workspace,13
+num__avg_resolution_hours,14
+num__signup_weekday,14
+text__drops during,14
+text__hours,14
+text__drops,14
+text__member could,15
+text__team,15
+text__member,15
+text__not,15
+text__not access,15
+text__access,16
+text__access workspace,16
+text__could not,16
+text__could,16
+cat__city_Pune,16

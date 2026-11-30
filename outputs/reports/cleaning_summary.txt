@@ -1,0 +1,17 @@
+Final data-toolkit summary
+Clean rows: 600
+Clean columns: 33
+Target positive rate: 23.00%
+duplicate_customers: 12
+missing_emails: 18
+missing_charges: 0
+negative_invoices: 35
+extreme_logins: 5
+missing_notes: 35
+duplicate_customers_after: 0
+emails_imputed_with_placeholder: 28
+missing_emails_after: 0
+missing_charges_after: 0
+negative_invoices_after: 0
+extreme_logins_after: 0
+missing_notes_after: 35

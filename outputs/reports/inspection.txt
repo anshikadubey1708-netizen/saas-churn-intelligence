@@ -1,0 +1,160 @@
+          table  rows  columns  missing_values  duplicate_rows
+      customers   612       12              18               7
+  subscriptions   600       10               0               0
+       invoices  7647        7              25               0
+  usage_monthly  7647        6               0               0
+support_tickets  5211        6              35               0
+   churn_events    25        4               1               0
+
+--- customers: info ---
+
+billing_currency              str
+billing_monthly_charge    float64
+consent_flag                int64
+email                         str
+phone                         str
+contract_type                 str
+customer_id                   str
+plan                          str
+city                          str
+name                          str
+segment                       str
+signup_date                   str
+
+--- customers: describe ---
+
+       billing_currency  billing_monthly_charge  consent_flag         email           phone contract_type customer_id      plan       city           name segment signup_date
+count               612              612.000000    612.000000           594             612           612         612       612        612            612     612         612
+unique                1                     NaN           NaN           574             600             3         600         3         14            229       3         414
+top                 INR                     NaN           NaN  not-an-email  +91-9451833824       Monthly  CUST_00057  Standard  Bengaluru  Neha Kulkarni     SMB  2024-03-06
+freq                612                     NaN           NaN            10               2           338           2       280         92              8     261           6
+mean                NaN               45.814657      0.977124           NaN             NaN           NaN         NaN       NaN        NaN            NaN     NaN         NaN
+std                 NaN               27.629233      0.149630           NaN             NaN           NaN         NaN       NaN        NaN            NaN     NaN         NaN
+min                 NaN               14.430000      0.000000           NaN             NaN           NaN         NaN       NaN        NaN            NaN     NaN         NaN
+25%                 NaN               19.417500      1.000000           NaN             NaN           NaN         NaN       NaN        NaN            NaN     NaN         NaN
+50%                 NaN               45.275000      1.000000           NaN             NaN           NaN         NaN       NaN        NaN            NaN     NaN         NaN
+75%                 NaN               52.360000      1.000000           NaN             NaN           NaN         NaN       NaN        NaN            NaN     NaN         NaN
+max                 NaN              110.750000      1.000000           NaN             NaN           NaN         NaN       NaN        NaN            NaN     NaN         NaN
+
+--- subscriptions: info ---
+
+monthly_charge          float64
+churned_next_30_days      int64
+contract_type               str
+customer_id                 str
+end_date                    str
+subscription_id             str
+plan                        str
+start_date                  str
+status                      str
+currency                    str
+
+--- subscriptions: describe ---
+
+        monthly_charge  churned_next_30_days contract_type customer_id    end_date subscription_id      plan  start_date  status currency
+count       600.000000            600.000000           600         600         600             600       600         600     600      600
+unique             NaN                   NaN             3         600         375             600         3         414       2        1
+top                NaN                   NaN       Monthly  CUST_00001  2026-01-18       SUB_00001  Standard  2025-10-06  active      INR
+freq               NaN                   NaN           334           1          10               1       275           5     462      600
+mean         45.507917              0.230000           NaN         NaN         NaN             NaN       NaN         NaN     NaN      NaN
+std          27.482276              0.421184           NaN         NaN         NaN             NaN       NaN         NaN     NaN      NaN
+min          14.430000              0.000000           NaN         NaN         NaN             NaN       NaN         NaN     NaN      NaN
+25%          19.407500              0.000000           NaN         NaN         NaN             NaN       NaN         NaN     NaN      NaN
+50%          45.190000              0.000000           NaN         NaN         NaN             NaN       NaN         NaN     NaN      NaN
+75%          52.252500              0.000000           NaN         NaN         NaN             NaN       NaN         NaN     NaN      NaN
+max         110.750000              1.000000           NaN         NaN         NaN             NaN       NaN         NaN     NaN      NaN
+
+--- invoices: info ---
+
+amount            float64
+customer_id           str
+invoice_date          str
+invoice_id            str
+late_days         float64
+payment_method        str
+payment_status        str
+
+--- invoices: describe ---
+
+             amount customer_id invoice_date         invoice_id    late_days payment_method payment_status
+count   7647.000000        7647         7647               7647  7622.000000           7647           7647
+unique          NaN         600           24               7647          NaN              3              3
+top             NaN  CUST_00020   2025-11-01  INV_00001_2025-04          NaN           Card           Paid
+freq            NaN          24          600                  1          NaN           2589           4585
+mean      45.441159         NaN          NaN                NaN     4.913671            NaN            NaN
+std       28.329533         NaN          NaN                NaN     7.644468            NaN            NaN
+min     -109.150000         NaN          NaN                NaN     0.000000            NaN            NaN
+25%       19.545000         NaN          NaN                NaN     0.000000            NaN            NaN
+50%       44.640000         NaN          NaN                NaN     0.000000            NaN            NaN
+75%       52.120000         NaN          NaN                NaN     9.000000            NaN            NaN
+max      113.780000         NaN          NaN                NaN    29.000000            NaN            NaN
+
+--- usage_monthly: info ---
+
+customer_id          str
+feature_uses       int64
+logins             int64
+month                str
+session_minutes    int64
+tickets_opened     int64
+
+--- usage_monthly: describe ---
+
+       customer_id  feature_uses       logins    month  session_minutes  tickets_opened
+count         7647   7647.000000  7647.000000     7647      7647.000000     7647.000000
+unique         600           NaN          NaN       24              NaN             NaN
+top     CUST_00020           NaN          NaN  2025-11              NaN             NaN
+freq            24           NaN          NaN      600              NaN             NaN
+mean           NaN     25.086047    19.449457      NaN       197.646790        0.922453
+std            NaN    205.732343   127.706488      NaN        98.916388        1.014866
+min            NaN      0.000000     1.000000      NaN         4.000000        0.000000
+25%            NaN     11.000000     9.000000      NaN       119.000000        0.000000
+50%            NaN     18.000000    15.000000      NaN       185.000000        1.000000
+75%            NaN     28.000000    22.000000      NaN       260.000000        1.000000
+max            NaN   9000.000000  5000.000000      NaN       583.000000        7.000000
+
+--- support_tickets: info ---
+
+category                str
+created_at              str
+customer_id             str
+support_notes           str
+resolution_hours    float64
+ticket_id               str
+
+--- support_tickets: describe ---
+
+           category  created_at customer_id                              support_notes  resolution_hours     ticket_id
+count          5211        5211        5211                                       5176       5211.000000          5211
+unique            4         180         589                                          9               NaN          5211
+top     Performance  2025-12-31  CUST_00002  Login redirect issue after password reset               NaN  TKT_00001_01
+freq           1356          44          12                                        599               NaN             1
+mean            NaN         NaN         NaN                                        NaN         18.456611           NaN
+std             NaN         NaN         NaN                                        NaN         17.192220           NaN
+min             NaN         NaN         NaN                                        NaN          1.010000           NaN
+25%             NaN         NaN         NaN                                        NaN          6.125000           NaN
+50%             NaN         NaN         NaN                                        NaN         13.050000           NaN
+75%             NaN         NaN         NaN                                        NaN         25.685000           NaN
+max             NaN         NaN         NaN                                        NaN        134.010000           NaN
+
+--- churn_events: info ---
+
+active_customers       int64
+churn_rate_pct       float64
+churned_customers      int64
+month                    str
+
+--- churn_events: describe ---
+
+        active_customers  churn_rate_pct  churned_customers    month
+count          25.000000       24.000000          25.000000       25
+unique               NaN             NaN                NaN       25
+top                  NaN             NaN                NaN  2024-01
+freq                 NaN             NaN                NaN        1
+mean          306.440000        2.887083          10.960000      NaN
+std           194.813389        4.333475          26.760481      NaN
+min             0.000000        1.180000           0.000000      NaN
+25%           143.000000        1.502500           2.000000      NaN
+50%           304.000000        2.035000           5.000000      NaN
+75%           478.000000        2.307500           9.000000      NaN
+max           600.000000       23.000000         138.000000      NaN

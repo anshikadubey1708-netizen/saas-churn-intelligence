@@ -1,0 +1,3 @@
+Best model: logistic_regression
+Serialized to: C:\Users\deepu\OneDrive\Documents\Default Project\saas-churn-intelligence\outputs\models\best_churn_pipeline.joblib
+Reload predictions match original: True

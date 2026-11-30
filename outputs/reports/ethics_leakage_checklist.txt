@@ -1,0 +1,10 @@
+Bias, leakage and ethics checklist
+===================================
+- Data is fully synthetic and generated with seed 42; no real customer is represented.
+- Protected attributes (age, gender, religion, ethnicity) are not collected or modelled.
+- `churned_next_30_days`, `end_date`, and `status` are excluded from model features.
+- Rolling/lag usage features use only months at or before the observation date.
+- SMOTE is fitted on the training split only, never on the test split.
+- Class imbalance is reported with F1 and ROC-AUC rather than accuracy alone.
+- The dataset is small and synthetic, so fairness conclusions cannot be generalized
+  to real populations; this is documented as a limitation.

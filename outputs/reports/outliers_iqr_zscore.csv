@@ -1,0 +1,8 @@
+column,iqr_lower,iqr_upper,iqr_outliers,zscore_outliers_abs_gt_3,treatment
+monthly_charge,-29.86,101.52,30,0,Retained unless impossible by domain rule; cleaning capped injected extreme usage values at the 99th percentile because 5000+ logins are not plausible for this synthetic product.
+avg_logins_3m,-9.5,38.5,1,0,Retained unless impossible by domain rule; cleaning capped injected extreme usage values at the 99th percentile because 5000+ logins are not plausible for this synthetic product.
+avg_feature_uses_3m,-12.44,50.06,3,1,Retained unless impossible by domain rule; cleaning capped injected extreme usage values at the 99th percentile because 5000+ logins are not plausible for this synthetic product.
+avg_session_minutes_3m,-86.88,450.12,2,0,Retained unless impossible by domain rule; cleaning capped injected extreme usage values at the 99th percentile because 5000+ logins are not plausible for this synthetic product.
+total_tickets,-9.0,31.0,11,3,Retained unless impossible by domain rule; cleaning capped injected extreme usage values at the 99th percentile because 5000+ logins are not plausible for this synthetic product.
+late_payment_count,-3.0,13.0,3,2,Retained unless impossible by domain rule; cleaning capped injected extreme usage values at the 99th percentile because 5000+ logins are not plausible for this synthetic product.
+total_invoice_amount,-686.26,1728.69,29,10,Retained unless impossible by domain rule; cleaning capped injected extreme usage values at the 99th percentile because 5000+ logins are not plausible for this synthetic product.

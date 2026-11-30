@@ -1,0 +1,27 @@
+column,rule,passed,failures
+customer_id,required / non-null,True,0
+email,required / non-null,True,0
+city,required / non-null,True,0
+segment,required / non-null,True,0
+plan,required / non-null,True,0
+contract_type,required / non-null,True,0
+signup_date,required / non-null,True,0
+monthly_charge,required / non-null,True,0
+tenure_days,required / non-null,True,0
+churned_next_30_days,required / non-null,True,0
+customer_id,format ^CUST_\d{5}$,True,0
+customer_id,unique,True,0
+email,valid email format,True,0
+city,"allowed categories: ['Bengaluru', 'Hyderabad', 'Pune', 'Mumbai', 'Chennai', 'Delhi', 'Kolkata']",True,0
+segment,"allowed categories: ['SMB', 'Mid-Market', 'Enterprise']",True,0
+plan,"allowed categories: ['Basic', 'Standard', 'Premium']",True,0
+contract_type,"allowed categories: ['Monthly', 'Annual', 'Two-Year']",True,0
+churned_next_30_days,"allowed categories: ['0', '1']",True,0
+signup_date,not after 2025-12-31,True,0
+monthly_charge,"range [0, 1000]",True,0
+tenure_days,"range [0, 2000]",True,0
+avg_logins_3m,"range [0, 1000]",True,0
+avg_feature_uses_3m,"range [0, 5000]",True,0
+total_tickets,"range [0, 200]",True,0
+late_payment_count,"range [0, 100]",True,0
+total_invoice_amount,"range [0, 100000]",True,0

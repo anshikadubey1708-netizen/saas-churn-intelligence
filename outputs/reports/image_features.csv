@@ -1,0 +1,4 @@
+feature,value,description
+image_mean_intensity,0.1964393939393939,Average normalized login activity in the synthetic heatmap
+image_std_intensity,0.20943251354998366,Spread of login activity across customers and months
+image_edge_density,0.46145833333333336,Fraction of pixels with above-average temporal change

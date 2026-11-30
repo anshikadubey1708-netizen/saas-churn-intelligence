@@ -1,0 +1,23 @@
+Exploratory data analysis summary
+Rows analysed: 600
+Columns analysed: 33
+Overall churn rate: 23.00%
+Basic-plan customers churn at 44.9% and the strongest numeric correlate of churn is total_tickets (r=0.42).
+
+    plan  customers  churn_rate_pct  avg_monthly_charge  avg_logins_3m
+   Basic        216           44.91               18.22           7.63
+ Premium        109            7.34               95.98          29.14
+Standard        275           12.00               46.94          17.13
+
+contract_type  customers  churn_rate_pct  avg_tenure_days
+       Annual        171           15.79           379.27
+      Monthly        334           28.44           371.74
+     Two-Year         95           16.84           368.73
+
+Crosstab: churn by plan
+churned_next_30_days    0    1  All
+plan                               
+Basic                 119   97  216
+Premium               101    8  109
+Standard              242   33  275
+All                   462  138  600

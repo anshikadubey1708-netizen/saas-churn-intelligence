@@ -1,0 +1,1 @@
+Session 34 demo: the heatmap image is created from our own synthetic usage table. Simple intensity and edge statistics are exported as exploratory image-derived features. They are documented but excluded from the final churn model because the tabular lag/rolling features already represent usage history more directly.

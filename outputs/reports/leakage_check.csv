@@ -1,0 +1,4 @@
+check,passed,offending_columns
+target or post-outcome column in feature list,True,none
+train/test temporal split available,True,
+split boundary,True,"train < 2025-07-01, test >= 2025-07-01"

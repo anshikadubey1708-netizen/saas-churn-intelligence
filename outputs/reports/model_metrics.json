@@ -1,0 +1,29 @@
+[
+  {
+    "model": "logistic_regression",
+    "accuracy": 0.8699,
+    "precision": 0.6667,
+    "recall": 0.1176,
+    "f1": 0.2,
+    "roc_auc": 0.6559,
+    "decision_threshold": 0.5
+  },
+  {
+    "model": "random_forest",
+    "accuracy": 0.813,
+    "precision": 0.2,
+    "recall": 0.1176,
+    "f1": 0.1481,
+    "roc_auc": 0.7142,
+    "decision_threshold": 0.45
+  },
+  {
+    "model": "hist_gradient_boosting",
+    "accuracy": 0.8455,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.6693,
+    "decision_threshold": 0.45
+  }
+]

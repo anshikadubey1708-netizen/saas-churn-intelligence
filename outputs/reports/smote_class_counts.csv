@@ -1,0 +1,3 @@
+class,before,after,method
+stayed (0),356,356,SMOTE
+churned (1),121,356,SMOTE

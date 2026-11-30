@@ -1,0 +1,7 @@
+Scalability / production pipeline demo
+===================================
+Dataset is small on purpose; the same code path scales to larger files.
+Dask: read 7647 lazily partitioned rows; mean logins = 19.45
+Dask uses .compute() to trigger lazy execution; it can scale beyond RAM.
+PySpark demo skipped (Apache Spark/Java not installed): No module named 'pyspark'
+Production note: PySpark would read the same CSV/Parquet files across a cluster; cleaning rules, feature logic, and MLflow tracking remain unchanged.
