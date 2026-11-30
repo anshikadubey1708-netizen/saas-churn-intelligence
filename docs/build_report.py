@@ -17,6 +17,11 @@ FIGURES = ROOT / "outputs" / "figures"
 PROCESSED = ROOT / "data" / "processed"
 DOCS = ROOT / "docs"
 
+STUDENT_NAME = "ANSHIKA DUBEY"
+ROLL_NO = "2601060043"
+GITHUB_PROFILE = "https://github.com/anshikadubey1708-netizen"
+REPO_URL = "https://github.com/anshikadubey1708-netizen/saas-churn-intelligence"
+
 
 def read_text(path: Path, fallback: str) -> str:
     if path.exists():
@@ -73,6 +78,13 @@ def build() -> Path:
         f"Capstone submission | Course: Data Handling, Visualization & Feature Engineering (AML001) | {date.today()}"
     )
     meta.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    identity = doc.add_paragraph(
+        f"Student: {STUDENT_NAME} | Roll number: {ROLL_NO} | GitHub: {GITHUB_PROFILE}"
+    )
+    identity.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    if REPO_URL:
+        repo_line = doc.add_paragraph(f"Repository: {REPO_URL}")
+        repo_line.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
     doc.add_heading("Abstract", level=1)
     doc.add_paragraph(

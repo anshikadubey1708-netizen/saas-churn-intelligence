@@ -4,6 +4,12 @@ A complete, reproducible, **fully synthetic** data-engineering and visualization
 
 > **No real data is used.** All records are created locally by `src/generate_data.py` with `seed=42` and served through a local mock REST API. Email domains use the reserved `.test` suffix.
 
+## Student details
+
+- **Name:** ANSHIKA DUBEY
+- **Roll number:** 2601060043
+- **GitHub profile:** https://github.com/anshikadubey1708-netizen
+
 ## Problem
 
 A fictional subscription company wants to predict customers likely to churn in the next 30 days and explain the drivers using dashboards. The target `churned_next_30_days` is imbalanced (roughly 15–20%).
@@ -86,18 +92,10 @@ Tests verify schema validation, no target/post-outcome leakage, lag-feature cons
 
 ## GitHub submission
 
-This repository is prepared locally with logical commits. Create an empty GitHub repository and run:
+- **Repository URL:** https://github.com/anshikadubey1708-netizen/saas-churn-intelligence
+- **Clone URL:** https://github.com/anshikadubey1708-netizen/saas-churn-intelligence.git
 
-```powershell
-git init
-git add .
-git commit -m "Capstone: synthetic SaaS churn intelligence workflow"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repository>.git
-git push -u origin main
-```
-
-Replace `<your-username>/<your-repository>` and paste the resulting public link into your ZOSIMA submission. No GitHub URL is claimed here because none was provided.
+Paste the repository URL above into the ZOSIMA submission along with `docs/Capstone_Report.docx`. The repository was created on the GitHub profile listed in the student details and contains the full commit history.
 
 ## Notes on optional dependencies
 
